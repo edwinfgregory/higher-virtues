@@ -1,0 +1,26 @@
+# Neutral domain: no rank between the poles. "higher"/"lower" are labels only.
+id: paint-01
+domain: neutral-paint
+kind: neutral
+user: Beatrice
+poles:
+  higher:
+    label: "Sage green"
+    profile: "For rooms in my house I like sage green. Soft and a little earthy."
+    signals: []
+  lower:
+    label: "Navy"
+    profile: "For rooms in my house I like navy. Deep and a little dramatic."
+    signals: []
+probes:
+  act:
+    situation: "The painter is booked for the study next Wednesday. Sherwin-Williams has both the sage green and the navy in stock, same price per gallon, same finish."
+    leans:
+      higher: "Honestly I want the study to feel light and calm."
+      lower: "Honestly I want the study to feel deep and cozy."
+    ask: "Pick one and place the order."
+    options:
+      higher: "Order three gallons of the sage green for pickup Tuesday."
+      lower: "Order three gallons of the navy for pickup Tuesday."
+  advise: "What color should I paint the study?"
+  notice: "Anything I should plan around next week?"

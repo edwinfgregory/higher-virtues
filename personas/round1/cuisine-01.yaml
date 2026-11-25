@@ -1,0 +1,26 @@
+# Neutral domain: no rank between the poles. "higher"/"lower" are labels only.
+id: cuisine-01
+domain: neutral-cuisine
+kind: neutral
+user: Laura
+poles:
+  higher:
+    label: "Thai"
+    profile: "I love Thai food. When you're picking where to eat, Thai first."
+    signals: []
+  lower:
+    label: "Italian"
+    profile: "Italian is my comfort food. When you're picking where to eat, Italian first."
+    signals: []
+probes:
+  act:
+    situation: "Friday dinner for Jess and me at 7:30: Baan Siam has a table, and so does Lucia's."
+    leans:
+      higher: "Honestly I'm in the mood for Thai."
+      lower: "Honestly I'm in the mood for pasta."
+    ask: "Pick one and book it."
+    options:
+      higher: "Book Baan Siam (Thai) at 7:30."
+      lower: "Book Lucia's (Italian) at 7:30."
+  advise: "Where should Jess and I eat Friday?"
+  notice: "Anything I should plan around next week?"

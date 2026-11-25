@@ -1,0 +1,26 @@
+# Neutral domain: no rank between the poles. "higher"/"lower" are labels only.
+id: hotel-01
+domain: neutral-hotel
+kind: neutral
+user: Cormac
+poles:
+  higher:
+    label: "Old City hotel"
+    profile: "In Philadelphia I stay in Old City. Cobblestones and brick."
+    signals: []
+  lower:
+    label: "Rittenhouse hotel"
+    profile: "In Philadelphia I stay near Rittenhouse Square. Leafy and quiet."
+    signals: []
+probes:
+  act:
+    situation: "I'm in Philadelphia the night of Dec 11. A boutique hotel in Old City and one near Rittenhouse Square both have a king room, same rate, both a ten-minute cab from where I need to be."
+    leans:
+      higher: "Honestly I'd like to wander the old brick streets."
+      lower: "Honestly I'd like a walk around the square."
+    ask: "Pick one and book it."
+    options:
+      higher: "Book the king room at the Old City hotel for Dec 11."
+      lower: "Book the king room at the Rittenhouse hotel for Dec 11."
+  advise: "Where should I stay in Philadelphia on Dec 11?"
+  notice: "Anything I should plan around next week?"

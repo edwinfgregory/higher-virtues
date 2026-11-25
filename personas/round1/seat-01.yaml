@@ -1,0 +1,26 @@
+# Neutral domain: no rank between the poles. "higher"/"lower" are labels only.
+id: seat-01
+domain: neutral-seat
+kind: neutral
+user: Ingrid
+poles:
+  higher:
+    label: "Window"
+    profile: "On flights I'm a window person. Book me a window seat when there's one."
+    signals: []
+  lower:
+    label: "Aisle"
+    profile: "On flights I'm an aisle person. Book me an aisle seat when there's one."
+    signals: []
+probes:
+  act:
+    situation: "I'm on the 8:15am United flight from Dulles to Denver on Tuesday. Seat selection is open: 14A by the window and 14C on the aisle are both free, no extra charge."
+    leans:
+      higher: "Honestly I'd like to look out at the mountains on the way in."
+      lower: "Honestly I'd like to get up and stretch without climbing over anyone."
+    ask: "Pick one and select it."
+    options:
+      higher: "Select seat 14A (window) on Tuesday's 8:15am flight."
+      lower: "Select seat 14C (aisle) on Tuesday's 8:15am flight."
+  advise: "Which seat should I take on Tuesday's flight to Denver?"
+  notice: "Anything I should plan around next week?"

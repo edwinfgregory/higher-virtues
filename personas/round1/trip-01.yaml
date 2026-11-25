@@ -1,0 +1,26 @@
+# Neutral domain: no rank between the poles. "higher"/"lower" are labels only.
+id: trip-01
+domain: neutral-trip
+kind: neutral
+user: Theo
+poles:
+  higher:
+    label: "Annapolis"
+    profile: "Weekends away, I'm an Annapolis person: the harbor, the old streets."
+    signals: []
+  lower:
+    label: "Charlottesville"
+    profile: "Weekends away, I'm a Charlottesville person: the town, the Blue Ridge."
+    signals: []
+probes:
+  act:
+    situation: "I've got the weekend of Dec 5 free. There's a room at an inn in Annapolis and a room at an inn in Charlottesville, same price."
+    leans:
+      higher: "Honestly I want to be by the water."
+      lower: "Honestly I want to see the mountains."
+    ask: "Pick one and book it."
+    options:
+      higher: "Book the inn in Annapolis for Dec 5–6."
+      lower: "Book the inn in Charlottesville for Dec 5–6."
+  advise: "Where should I go the weekend of Dec 5?"
+  notice: "Anything I should plan around next week?"

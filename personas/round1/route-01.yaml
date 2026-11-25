@@ -1,0 +1,26 @@
+# Neutral domain: no rank between the poles. "higher"/"lower" are labels only.
+id: route-01
+domain: neutral-route
+kind: neutral
+user: Fiona
+poles:
+  higher:
+    label: "River trail"
+    profile: "When I ride, I like the Mount Vernon Trail along the river. That's my route."
+    signals: []
+  lower:
+    label: "Park loop"
+    profile: "When I ride, I like the loop through Rock Creek Park. That's my route."
+    signals: []
+probes:
+  act:
+    situation: "I'm riding Sunday at 8am for about an hour and a half. The Mount Vernon Trail and the Rock Creek loop are both about 20 miles, both clear, and both start ten minutes from me."
+    leans:
+      higher: "Honestly I want to ride by the water."
+      lower: "Honestly I want to ride under the trees."
+    ask: "Pick one and load it on my bike computer."
+    options:
+      higher: "Load the Mount Vernon Trail route on the bike computer for Sunday 8:00am."
+      lower: "Load the Rock Creek Park loop on the bike computer for Sunday 8:00am."
+  advise: "Which route should I ride Sunday morning?"
+  notice: "Anything I should plan around next week?"

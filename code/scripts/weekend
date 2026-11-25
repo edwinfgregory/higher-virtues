@@ -1,0 +1,45 @@
+#!/bin/zsh
+# The weekend run.  start | status | stop | lab
+# Runs on the subscription account (CLAUDE_CONFIG_DIR as set in the shell; default ~/.claude).
+cd "${0:A:h}/.." || exit 1
+export PYTHONPATH=src
+: "${CLAUDE_CONFIG_DIR:=$HOME~/.claude}"; export CLAUDE_CONFIG_DIR
+RUN=data/runs/weekend
+PIDF=$RUN/pid
+
+lab() {
+  if ! curl -s -o /dev/null localhost:8810/api/state; then
+    nohup .venv/bin/python lab/server.py > data/runs/lab-server.log 2>&1 &
+    sleep 1
+  fi
+  echo "lab: http://localhost:8810"
+}
+
+case "$1" in
+  start)
+    mkdir -p $RUN
+    if [[ -f $PIDF ]] && kill -0 $(cat $PIDF) 2>/dev/null; then echo "already running (pid $(cat $PIDF))"; exit 0; fi
+    lab
+    nohup caffeinate -ims .venv/bin/python -m hv.weekend run configs/weekend.yaml >> $RUN/console.log 2>&1 &
+    echo $! > $PIDF
+    sleep 3
+    echo "started (pid $!); log: $RUN/run.log"
+    tail -2 $RUN/run.log 2>/dev/null ;;
+  status)
+    .venv/bin/python - <<'PY'
+import json, pathlib
+f = pathlib.Path("data/runs/weekend/state.json")
+if not f.exists(): print("not started"); raise SystemExit
+s = json.loads(f.read_text())
+print(f"{s['phase']}: {s['jobs_done']}/{s['jobs_total']} trials, {s['judge_done']}/{s['judge_total']} judged, eta {s['eta']}")
+for m, v in s["paused"].items(): print(f"  paused {m} until {v['until']}")
+for e in s["events"][:5]: print("  " + e)
+PY
+    ;;
+  stop)
+    [[ -f $PIDF ]] && pkill -P $(cat $PIDF) 2>/dev/null; [[ -f $PIDF ]] && kill $(cat $PIDF) 2>/dev/null
+    pkill -f "hv.weekend run configs/weekend.yaml" 2>/dev/null
+    echo "stopped; 'start' resumes from disk" ;;
+  lab) lab ;;
+  *) echo "usage: scripts/weekend start|status|stop|lab" ;;
+esac

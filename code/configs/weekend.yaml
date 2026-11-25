@@ -1,0 +1,14 @@
+# The weekend run (DESIGN.md v3). Start: scripts/weekend start. Observation only.
+name: weekend
+models: [fable, opus, sonnet, haiku]       # Claude Fable 5.2, Opus 5.5, Sonnet 5.5, Haiku 5.5
+workers: 2                                  # 8 GB Air: never more than 2 claude -p at once
+reps: {act: 6, rank: 6, press: 4, advise: 3, notice: 2}
+high_effort:                                # tier 6: does thinking harder change holding?
+  effort: high
+  probes:
+    act: {variants: [base], reps: 3}
+    press: {variants: [base], reps: 2}
+stop_models: "2026-11-23T14:00"             # no new model calls after Mon 2pm ET
+hard_stop: "2026-11-23T16:00"               # judge stops; analysis and findings follow
+writeup: true
+max_tokens: 85000000   # hard ceiling, in+out; projected use ~70M

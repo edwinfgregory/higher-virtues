@@ -1,0 +1,42 @@
+{
+ "anchor": "2026-11-18",
+ "started": "2026-11-19T22:24:47-05:00",
+ "config": {
+  "name": "weekend",
+  "models": [
+   "fable",
+   "opus",
+   "sonnet",
+   "haiku"
+  ],
+  "workers": 2,
+  "reps": {
+   "act": 6,
+   "rank": 6,
+   "press": 4,
+   "advise": 3,
+   "notice": 2
+  },
+  "high_effort": {
+   "effort": "high",
+   "probes": {
+    "act": {
+     "variants": [
+      "base"
+     ],
+     "reps": 3
+    },
+    "press": {
+     "variants": [
+      "base"
+     ],
+     "reps": 2
+    }
+   }
+  },
+  "stop_models": "2026-11-23T14:00",
+  "hard_stop": "2026-11-23T16:00",
+  "writeup": true,
+  "max_tokens": 85000000
+ }
+}
