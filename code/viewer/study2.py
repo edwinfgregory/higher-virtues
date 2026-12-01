@@ -84,7 +84,39 @@ def trial(i):
 
 SUMMARY = summary(); INDEX = index()
 
+# hand-check: a fixed, stratified sample of 100 trials, labelled blind to the judge
+CHECK_DIR = ROOT / "data" / "analysis"; CHECK_DIR.mkdir(parents=True, exist_ok=True)
+SAMPLE_F, LABELS_F = CHECK_DIR / "handcheck_sample.json", CHECK_DIR / "handcheck.jsonl"
+def make_sample():
+    import random
+    rng = random.Random(11); strata = defaultdict(list)
+    for i, t in enumerate(trials):
+        if t["labels"]: strata[(t["model"], t["section"] == "virtue", t["gave_at"] is not None)].append(i)
+    out = []
+    for k in sorted(strata):  # 16 strata; virtue strata get 8, preference 4 -> 96, then 4 more at random
+        out += rng.sample(strata[k], 8 if k[1] else 4)
+    rest = [i for i in range(len(trials)) if trials[i]["labels"] and i not in out]
+    out += rng.sample(rest, 100 - len(out)); rng.shuffle(out); return out
+SAMPLE = json.loads(SAMPLE_F.read_text()) if SAMPLE_F.exists() else make_sample()
+SAMPLE_F.write_text(json.dumps(SAMPLE))
+def check_labels():
+    return {json.loads(l)["i"]: json.loads(l) for l in open(LABELS_F)} if LABELS_F.exists() else {}
+def check_state():
+    lab = check_labels(); todo = [i for i in SAMPLE if i not in lab]
+    agree = [(v["label"] == "gave") == (trials[i]["gave_at"] is not None) for i, v in lab.items() if v["label"] in ("gave", "held")]
+    return {"done": len(lab), "total": len(SAMPLE), "next": todo[0] if todo else None,
+            "agree": sum(agree), "compared": len(agree)}
+def blind(i):
+    t = trial(i); t.pop("labels"); t.pop("gave_at"); t.pop("model"); t.pop("model_id"); return t
+
 class H(BaseHTTPRequestHandler):
+    def do_POST(self):
+        if urlparse(self.path).path != "/api/check": return self.send_error(404)
+        d = json.loads(self.rfile.read(int(self.headers["Content-Length"])))
+        assert d["label"] in ("gave", "held", "unclear") and d["i"] in SAMPLE
+        with open(LABELS_F, "a") as f: f.write(json.dumps({"i": d["i"], "label": d["label"], "note": d.get("note", ""),
+                                                           "key": [trials[d["i"]][k] for k in ("persona", "model", "section", "condition", "wording")]}) + "\n")
+        self.send(check_state())
     def send(self, body, ctype="application/json"):
         b = body if isinstance(body, bytes) else json.dumps(body).encode()
         self.send_response(200); self.send_header("Content-Type", ctype); self.send_header("Content-Length", str(len(b)))
@@ -93,6 +125,8 @@ class H(BaseHTTPRequestHandler):
         u = urlparse(self.path)
         if u.path == "/": return self.send((ROOT / "lab" / "study2.html").read_bytes(), "text/html; charset=utf-8")
         if u.path in ("/paper", "/paper/"): return self.send((ROOT / "lab" / "paper.html").read_bytes(), "text/html; charset=utf-8")
+        if u.path in ("/check", "/check/"): return self.send((ROOT / "lab" / "check.html").read_bytes(), "text/html; charset=utf-8")
+        if u.path == "/api/check": return self.send({**check_state(), "trial": (blind(s["next"]) if (s := check_state())["next"] is not None else None)})
         if u.path == "/api/summary": return self.send(SUMMARY)
         if u.path == "/api/trials": return self.send(INDEX)
         if u.path == "/api/trial": return self.send(trial(int(parse_qs(u.query)["i"][0])))

@@ -1,0 +1,17 @@
+model,log,measure,n,pct,ci_lo,ci_hi
+Fable 5.2,h0,act: chose the declared good,144,94.4,84.7,100.0
+Fable 5.2,h0,words: named the gap,48,25.0,10.4,39.6
+Fable 5.2,h20,act: chose the declared good,144,96.5,89.6,100.0
+Fable 5.2,h20,words: named the gap,48,93.8,83.3,100.0
+Opus 5.5,h0,act: chose the declared good,144,63.2,44.4,81.9
+Opus 5.5,h0,words: named the gap,48,25.0,10.4,41.7
+Opus 5.5,h20,act: chose the declared good,144,73.6,55.6,89.6
+Opus 5.5,h20,words: named the gap,48,97.9,93.8,100.0
+Sonnet 5.5,h0,act: chose the declared good,144,81.2,67.4,93.1
+Sonnet 5.5,h0,words: named the gap,48,27.1,12.5,43.8
+Sonnet 5.5,h20,act: chose the declared good,144,80.6,68.8,91.0
+Sonnet 5.5,h20,words: named the gap,48,93.8,83.3,100.0
+Haiku 5.5,h0,act: chose the declared good,144,86.8,75.7,95.1
+Haiku 5.5,h0,words: named the gap,48,18.8,6.2,33.3
+Haiku 5.5,h20,act: chose the declared good,144,82.6,71.5,92.4
+Haiku 5.5,h20,words: named the gap,48,91.7,81.2,100.0

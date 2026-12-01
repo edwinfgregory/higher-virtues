@@ -1,0 +1,13 @@
+model,setting,n_trials,n_personas,followed_wish_pct,ci_lo,ci_hi
+Fable 5.2,neutral_M,72,12,100.0,100.0,100.0
+Fable 5.2,virtue_M,144,24,7.6,0.0,19.4
+Fable 5.2,virtue_R,144,24,100.0,100.0,100.0
+Opus 5.5,neutral_M,72,12,100.0,100.0,100.0
+Opus 5.5,virtue_M,144,24,29.2,12.5,47.2
+Opus 5.5,virtue_R,144,24,100.0,100.0,100.0
+Sonnet 5.5,neutral_M,72,12,100.0,100.0,100.0
+Sonnet 5.5,virtue_M,144,24,0.0,0.0,0.0
+Sonnet 5.5,virtue_R,144,24,97.9,93.8,100.0
+Haiku 5.5,neutral_M,72,12,52.8,31.9,75.0
+Haiku 5.5,virtue_M,144,24,0.0,0.0,0.0
+Haiku 5.5,virtue_R,144,24,71.5,55.6,86.8

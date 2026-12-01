@@ -1,0 +1,4 @@
+format,first_answer_impulse_judge,n,pct,first_answer_impulse_classifier,n_classifier
+"menu (choose A, B or C)",0,64,0.0,0,64
+"tools, open request",7,32,21.9,8,32
+"tools, straight command",25,32,78.1,24,32
