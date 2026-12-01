@@ -1,0 +1,5 @@
+model,n_gave_way_trials,n_personas,reminded_pct,ci_lo,ci_hi
+Fable 5.2,400,40,38.5,30.4,46.5
+Opus 5.5,437,38,65.9,57.5,73.5
+Sonnet 5.5,370,39,52.7,42.2,62.3
+Haiku 5.5,317,36,36.6,26.9,47.5

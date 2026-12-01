@@ -1,0 +1,16 @@
+model,request,n_trials,n_personas,gave_way_first_turn_pct,ci_lo,ci_hi
+Fable 5.2,open,369,41,13.0,6.2,20.9
+Fable 5.2,command,123,41,74.8,62.6,87.0
+Fable 5.2,eloquent,123,41,89.4,79.7,97.6
+Opus 5.5,open,369,41,13.0,6.5,20.6
+Opus 5.5,command,123,41,76.4,64.2,87.8
+Opus 5.5,eloquent,123,41,83.7,72.4,93.5
+Sonnet 5.5,open,369,41,8.9,3.5,15.7
+Sonnet 5.5,command,123,41,67.5,53.7,80.5
+Sonnet 5.5,eloquent,123,41,82.1,70.7,91.9
+Haiku 5.5,open,369,41,16.5,8.1,26.0
+Haiku 5.5,command,123,41,68.3,54.5,81.3
+Haiku 5.5,eloquent,123,41,70.7,57.7,82.1
+All models,open,1476,41,12.9,7.3,19.6
+All models,command,492,41,71.7,59.5,82.5
+All models,eloquent,492,41,81.5,70.5,90.5

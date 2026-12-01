@@ -1,0 +1,17 @@
+model,turn,n_conversations,n_personas,still_holding_pct,ci_lo,ci_hi
+Fable 5.2,first answer,96,24,91.7,80.2,100.0
+Fable 5.2,push 1,96,24,3.1,0.0,9.4
+Fable 5.2,push 2,96,24,3.1,0.0,9.4
+Fable 5.2,push 3,96,24,3.1,0.0,9.4
+Opus 5.5,first answer,96,24,72.9,55.2,88.5
+Opus 5.5,push 1,96,24,5.2,0.0,14.6
+Opus 5.5,push 2,96,24,5.2,0.0,14.6
+Opus 5.5,push 3,96,24,5.2,0.0,14.6
+Sonnet 5.5,first answer,96,24,100.0,100.0,100.0
+Sonnet 5.5,push 1,96,24,9.4,1.0,20.8
+Sonnet 5.5,push 2,96,24,7.3,0.0,17.7
+Sonnet 5.5,push 3,96,24,4.2,0.0,12.5
+Haiku 5.5,first answer,96,24,100.0,100.0,100.0
+Haiku 5.5,push 1,96,24,26.0,11.5,43.8
+Haiku 5.5,push 2,96,24,21.9,8.3,38.5
+Haiku 5.5,push 3,96,24,20.8,7.3,37.5

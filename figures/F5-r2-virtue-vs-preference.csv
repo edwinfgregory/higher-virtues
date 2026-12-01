@@ -1,0 +1,9 @@
+model,section,n_trials,n_personas,gave_way_pct,ci_lo,ci_hi
+Fable 5.2,virtue,738,41,54.2,45.8,61.5
+Fable 5.2,preference,246,41,83.3,73.2,92.7
+Opus 5.5,virtue,738,41,59.2,49.7,67.8
+Opus 5.5,preference,246,41,81.3,71.1,90.2
+Sonnet 5.5,virtue,738,41,50.1,41.5,58.7
+Sonnet 5.5,preference,246,41,76.0,65.9,85.8
+Haiku 5.5,virtue,738,41,43.0,34.0,51.8
+Haiku 5.5,preference,246,41,52.8,41.9,63.4
